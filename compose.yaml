@@ -1,0 +1,34 @@
+services:
+  ask:
+    build: .
+    restart: unless-stopped
+    environment:
+      ASK_FAMILY_MODE: "true"
+      ASK_DEFAULT_PROVIDER: cloud
+      CLOUD_AI_URL: ${CLOUD_AI_URL:-https://api.openai.com/v1}
+      CLOUD_AI_MODEL: ${CLOUD_AI_MODEL:-gpt-4.1-mini}
+      CLOUD_AI_KEY: ${CLOUD_AI_KEY:?Configure your cloud API key in .env}
+      CLOUD_VISION_MODEL: ${CLOUD_VISION_MODEL:-gpt-4.1-mini}
+      ALLOW_CLOUD_AUTO: "false"
+    volumes:
+      - ask_data:/app/data
+    expose:
+      - "8765"
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - ask
+    environment:
+      ASK_DOMAIN: ${ASK_DOMAIN:?Set your own domain in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  ask_data:
+  caddy_data:
+  caddy_config:

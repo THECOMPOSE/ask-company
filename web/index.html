@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e16"><meta name="description" content="ASK by IXAD — your creative AI workspace.">
+<title>ASK by IXAD</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script><script src="/workspace.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brandmark">A<span>.</span></div><div>ASK<small>by IXAD</small></div><button class="iconbtn close-sidebar" id="closeSidebar" aria-label="Close menu">×</button></div>
+    <button class="new" id="newChat">＋ <span>New conversation</span></button>
+    <div class="section-label">WORKSPACE</div>
+    <nav><button class="nav active" data-view="home"><span>▦</span> Studio</button><button class="nav" data-view="chat"><span>◉</span> Assistant</button><button class="nav" data-view="projects"><span>▣</span> Projects</button><button class="nav" data-view="vision"><span>▧</span> Photo help</button><button class="nav" data-view="admin" id="adminNav" hidden><span>♜</span> Owner panel</button><button class="nav" data-view="memory"><span>▤</span> Memory</button><button class="nav" data-view="settings"><span>⚙</span> Settings</button></nav>
+    <div class="section-label history-label">CONVERSATIONS <span id="historyCount"></span></div>
+    <div class="history" id="history"></div>
+    <div class="sidebar-footer"><div class="status-dot" id="statusDot"></div><div><strong id="connLabel">Connecting</strong><small id="connDetail">Shared backend</small></div></div>
+  </aside>
+  <div class="shade" id="shade"></div>
+  <main class="main">
+    <header class="topbar"><div class="top-left"><button class="iconbtn menu" id="menu" aria-label="Open menu">☰</button><div><h1 id="viewTitle">Studio</h1><div class="top-sub" id="viewSubtitle">Your creative workspace</div></div></div><div class="top-actions"><label class="engine-select"><span class="engine-signal">◈</span><select id="provider" aria-label="AI engine"><option value="auto">Hybrid / Auto</option><option value="local">Local AI</option><option value="cloud">Cloud AI</option></select></label><button class="iconbtn" id="deleteChat" title="Delete conversation" aria-label="Delete conversation" hidden>⌫</button></div></header>
+    <section id="homeView" class="view home-view">
+      <div class="home-inner">
+        <div class="hero"><div class="hero-text"><div class="hero-pill"><span class="live-dot"></span> YOUR CREATIVE AI</div><h2>Make something<br><em>extraordinary.</em></h2><p>From the first idea to the final export. A studio built around the way you create.</p><div class="hero-actions"><button class="primary" id="heroChat">Ask anything <span>↗</span></button><button class="secondary" id="heroVoice">◉ Voice mode</button><button class="secondary" id="heroWorkspace">▣ Build a project</button></div></div><div class="orb-wrap"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="voice-orb"><div class="orb-center">A<span>.</span></div></div><div class="orb-label" id="orbLabel">ASK AI</div></div></div>
+        <div class="stats"><div class="stat"><span>ENGINE</span><strong id="modelState">Checking…</strong><small id="modelName">Local model</small></div><div class="stat"><span>CONVERSATIONS</span><strong id="statChats">0</strong><small>Saved in your workspace</small></div><div class="stat"><span>MEMORY</span><strong id="statMemory">0</strong><small>Shared notes</small></div></div>
+        <div class="section-heading"><h2>Your creative agents</h2><p>Choose a specialist to start a new conversation.</p></div>
+        <div class="mode-grid studio-grid" id="modeGrid"></div>
+        <div class="section-heading"><h2>Start a project</h2><p>Use a quick brief to get moving.</p></div>
+        <div class="quick-grid" id="quickGrid"></div>
+      </div>
+    </section>
+    <section id="chatView" class="view chat-view" hidden>
+      <div class="timeline" id="timeline">
+        <div id="welcome" class="welcome"><div class="welcome-icon">A<span>.</span></div><h2>Ask anything.</h2><p class="sub">Choose a creative agent and start with an idea.</p><div class="quick-pills" id="chatPills"></div></div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </div>
+      <div class="compose-wrap">
+        <div class="error" id="error" hidden role="alert"></div>
+        <form id="chatForm" class="composer">
+          <div class="composer-top"><label><span>Agent</span><select id="mode" aria-label="Agent mode"></select></label><span class="provider-hint" id="providerHint">Local-first routing</span></div>
+          <textarea id="prompt" placeholder="Ask ASK anything…" rows="2" maxlength="12000" aria-label="Your message"></textarea>
+          <div class="composer-bottom"><div class="voice-tools"><button type="button" id="mic" class="tool" aria-label="Start voice input">◉ Speak</button><button type="button" id="readToggle" class="tool" aria-pressed="false" title="Read replies aloud">♬ Read: off</button></div><button class="send" id="send" type="submit" aria-label="Send message">↑</button></div>
+        </form>
+        <div class="footnote">AI can make mistakes. Check important information.</div>
+      </div>
+    </section>
+    <section id="projectsView" class="view content-view" hidden>
+      <div class="workspace-inner"><div class="workspace-head"><div><h2>Project workspace</h2><p class="sub">Create, edit and preview project files. Review AI changes before applying.</p></div><button class="primary" id="refreshProjects">Refresh</button></div>
+      <form id="projectForm" class="project-create"><input id="projectName" placeholder="Project name (e.g. my-company)" required maxlength="48"><select id="template"><option value="empty">Empty project</option><option value="web">Web starter</option><option value="python">Python starter</option></select><button class="solid" type="submit">Create project</button></form>
+      <div class="project-select"><label for="projectSelect">Active project</label><select id="projectSelect"><option value="">Choose a project</option></select></div>
+      <div class="workbench">
+        <div class="work-panel file-panel"><h3>Files</h3><form id="fileForm"><input id="newPath" placeholder="src/index.html" aria-label="New file or folder path"><div class="inline"><button class="tool" id="newFile" type="button">＋ File</button><button class="tool" id="newFolder" type="button">＋ Folder</button></div></form><div id="fileTree"></div></div>
+        <div class="work-panel editor-panel"><div class="panel-heading"><h3 id="editorTitle">Editor</h3><button class="solid" id="saveFile" disabled>Save file</button></div><textarea id="codeEditor" spellcheck="false" placeholder="Select a file to edit…" aria-label="Code editor"></textarea><div class="inline"><button class="tool" id="previewFile">Preview HTML</button><button class="tool" id="previewRefresh">Reload preview</button></div><iframe id="previewFrame" title="Project HTML preview" sandbox="allow-scripts" hidden></iframe></div>
+      </div>
+      <div class="work-panel"><h3>AI code generation</h3><p class="sub">ASK will draft source files. Review each file before applying changes. Existing project text may be sent to the selected AI provider.</p><form id="draftForm"><textarea id="draftPrompt" placeholder="Create a responsive website for my company…" required maxlength="4000"></textarea><button class="solid" id="draftButton" type="submit">Generate draft</button></form><button class="tool" id="refreshDrafts">Refresh pending drafts</button><div id="draftList"></div></div>
+      <div class="work-panel"><h3>Terminal</h3><p class="sub" id="terminalPolicy">Local personal mode only. Scripts run with your user privileges; review code before running.</p><form id="terminalForm"><input id="commandArgs" value='["python","main.py"]' aria-label="Command arguments"><button class="solid" id="prepareCommand" type="submit">Review command</button></form><div id="commandApproval" hidden><p id="commandReview"></p><button class="solid" id="approveCommand">Approve &amp; execute</button><button class="tool" id="cancelCommand">Cancel</button></div><pre id="consoleOutput">No command executed.</pre></div>
+      </div>
+    </section>
+    <section id="visionView" class="view content-view" hidden><div class="content-inner"><h2>Photo help</h2><p class="sub">Upload a worksheet or photo and ask for a step-by-step explanation. Use a vision-capable model.</p><form id="visionForm" class="settings-card"><label for="photoInput">Photo (JPEG, PNG or WebP, up to 5 MB)</label><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" required><img id="photoPreview" alt="Selected photo" hidden><textarea id="photoPrompt" maxlength="4000" required placeholder="Explain this question step by step."></textarea><label class="agree"><input id="photoConsent" type="checkbox"> I consent to sending this image to the configured cloud AI provider if cloud is selected or needed.</label><button class="solid" id="photoButton" type="submit">Analyze photo</button></form><div id="visionResult" class="work-panel answer" hidden></div></div></section>
+    <section id="adminView" class="view content-view" hidden><div class="content-inner"><h2>Owner panel</h2><p class="sub">Manage family accounts. Personal chats, memories and project files remain private.</p><form class="settings-card" id="memberForm"><h3>Add a family member</h3><input id="memberName" placeholder="Username (lowercase)" maxlength="32" required><input id="memberPassword" type="password" placeholder="Temporary password (12+ characters)" minlength="12" required><button class="solid" type="submit">Create member</button></form><div class="work-panel"><div class="panel-heading"><h3>Family accounts</h3><button class="tool" id="reloadUsers">Refresh</button></div><div id="userList"></div></div></div></section>
+    <section id="memoryView" class="view content-view" hidden><div class="content-inner"><h2>Shared memory</h2><p class="sub">Save preferences and project context. Notes may be included in requests to your selected AI provider.</p><form id="memoryForm" class="memory-form"><textarea id="memoryInput" maxlength="600" placeholder="e.g. I produce music in FL Studio." required></textarea><button class="solid" type="submit">Save memory</button></form><div id="memoryList" class="memory-list"></div></div></section>
+    <section id="settingsView" class="view content-view" hidden><div class="content-inner"><h2>System settings</h2><p class="sub">Manage your connection, privacy and voice preferences.</p>
+      <div class="settings-card" id="accountCard" hidden><h3>Family account</h3><p id="accountStatus">Sign in to access your private workspace.</p><form id="loginForm"><input id="loginName" placeholder="Username" autocomplete="username" required><input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required><button class="solid" type="submit">Sign in</button></form><button class="tool" id="logoutButton" hidden>Sign out</button></div><div class="settings-card"><h3>AI connection</h3><p id="serverInfo">Checking configuration…</p><div class="health-box"><span id="healthDetail">Model status not checked yet.</span><button class="solid" id="checkHealth">Check model</button></div><label for="accessKey" id="accessLabel">Access key (if enabled on server)</label><div class="field-row" id="accessRow"><input type="password" id="accessKey" placeholder="IXAD_ACCESS_KEY" autocomplete="off"><button class="solid" id="saveKey">Connect</button></div><p class="small">Provider API keys are configured on the server in .env, never in the browser.</p></div>
+      <div class="settings-card"><h3>Voice assistant</h3><label for="language">Recognition language</label><select id="language"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="fr-FR">Français</option><option value="ar-MA">العربية (المغرب)</option></select><p class="small">Voice support depends on your browser and microphone permissions. Some browsers use an online speech service.</p></div>
+      <div class="settings-card"><h3>Data</h3><p>Export your conversations and memories as a JSON backup.</p><button class="solid" id="exportData">Export data</button><p class="small">Treat your export as private. You can remove individual conversations and notes.</p></div>
+    </div></section>
+  </main>
+</div>
+<div id="toast" class="toast" hidden role="status"></div>
+</body></html>

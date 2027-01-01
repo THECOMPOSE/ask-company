@@ -1,0 +1,5 @@
+# ASK Company v3 verification
+- Compiled Python source and checked JavaScript syntax. HTML DOM IDs are unique and static JS references resolve.
+- 13 automated backend/integration tests passed, using isolated SQLite databases and mocked inference: account separation, owner permissions, member creation and session revocation, code draft review, revision checks, path traversal rejection, project isolation, sandbox preview headers, hosted execution denial, single-use local Python command execution, vision consent, and original chat/memory/engine tests.
+- ASK.exe is the genuine Windows x64 GUI launcher carried forward from v2, with its assembly/build source. It launches a Python native WebView client configured via ASK_REMOTE_URL. The executable layout was verified but not executed on Windows.
+- Hosted deployment, live vision model, real Discord, Windows native rendering, microphone and browser preview rendering were not live-tested. Cloud inference needs the user's credentials; no hosting account or domain was provisioned. This is a functional prototype, not an independently security-audited multi-user product.

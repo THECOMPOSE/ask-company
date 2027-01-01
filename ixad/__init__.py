@@ -1,0 +1,1 @@
+"""IXAD AI personal assistant."""
